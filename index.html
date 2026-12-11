@@ -1,0 +1,541 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dalton E6B</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Dalton">
+<meta name="theme-color" content="#dcdfe2">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head><body>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dcdfe2,#121416);--panel:light-dark(#f5f6f7,#1b1e21);--ink:light-dark(#101214,#eceef0);--mute:light-dark(#4a5157,#9ba4ac);--line:light-dark(#b4b9be,#33383d);--red:light-dark(#c8241a,#ff5a4a);--blue:light-dark(#1d5fd1,#6aa0ff);--green:light-dark(#18794e,#4cc38a);--field:light-dark(#fff,#111315)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,4.4vw,48px)/1.05 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:0}
+h2{font:600 26px/1.1 "Barlow Condensed",sans-serif;margin:0 0 10px}
+h3{font:600 21px/1.1 "Barlow Condensed",sans-serif;margin:0 0 12px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;padding-bottom:0}
+.head p{margin:6px 0 0;color:var(--mute);max-width:60ch}
+.tabs{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px}
+.tabs button{font:600 18px "Barlow Condensed",sans-serif;border:0;background:none;color:var(--ink);padding:10px 18px;border-radius:7px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:#0d0f11;color:#fff}
+.stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,3vw,40px);align-items:start}
+.dial{width:100%;max-width:620px;aspect-ratio:1;margin:0 auto;position:relative}
+.dial svg{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.hint{font-size:14px;color:var(--mute);text-align:center;margin:8px 0 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px;margin-bottom:12px}
+label{display:block;font-size:14px;color:var(--mute);font-weight:500}
+input,select{font:500 16px Barlow,sans-serif;width:100%;margin-top:4px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);min-height:42px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.u{font-size:13px;color:var(--mute)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin:14px 0}
+.res div{border-top:3px solid var(--ink);padding-top:6px}
+.res div.key{border-color:var(--red)}
+.res b{display:block;font:700 clamp(26px,3vw,34px)/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.res span{font-size:14px;color:var(--mute)}
+ol.steps{margin:0;padding-left:1.3em;font-size:15px}
+ol.steps li{margin-bottom:6px}
+.read{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--red) 9%,transparent);margin-top:14px}
+.read b{font-family:"Barlow Condensed";font-size:20px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btns button,.seg button{font:600 15px Barlow,sans-serif;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer}
+.btns button:hover,.seg button:hover{border-color:var(--ink)}
+.seg{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stepbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px auto 0;max-width:620px}
+.stephead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--mute)}
+.stephead #wLive{font-weight:600;color:var(--ink)}
+#wTxt{margin:6px 0 0;font-size:16px;min-height:3em}
+.err{color:var(--red);font-weight:600;margin:10px 0}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.list{margin:10px 0 0;padding:0;list-style:none;font-size:15px}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.list li b{font-family:"Barlow Condensed";font-size:19px;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--green)}
+.bar i.over{background:var(--red)}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+details{margin-top:6px}
+summary{cursor:pointer;font-weight:600}
+.foot{font-size:14px;color:var(--mute)}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.card{padding:16px}.tabs{width:100%}.tabs button{flex:1}}
+</style>
+
+<header class="band"><div class="wrap head">
+  <div>
+    <h1>Computador de vuelo E6B</h1>
+    <p>Simulación del Dalton: gira el disco de cálculo o arma el triángulo de viento. Cada problema muestra cómo se lee en el instrumento y el resultado exacto.</p>
+  </div>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tabCalc" aria-selected="true">Cara de cálculo</button>
+    <button role="tab" id="tabWind" aria-selected="false">Cara de viento</button>
+  </div>
+</div></header>
+
+<main>
+<section class="band" id="calcSide"><div class="wrap stage">
+  <div>
+    <div class="dial"><svg id="calc" viewBox="-262 -262 524 524" aria-label="Disco de cálculo"></svg></div>
+    <p class="hint">Arrastra el disco interior para girarlo; arrastra en el anillo exterior para mover el cursor rojo.</p>
+  </div>
+  <div class="card">
+    <h2>Problema</h2>
+    <label for="prob">Qué quieres calcular</label>
+    <select id="prob"></select>
+    <div class="row" id="probIns" style="margin-top:12px"></div>
+    <div class="res" id="probRes"></div>
+    <div id="zoom" hidden><h3>Ventanas ampliadas</h3><svg id="zsvg" viewBox="0 0 400 190" style="width:100%;height:auto;display:block;background:#0f1113;border-radius:10px;margin-bottom:14px" font-family="Barlow Condensed"></svg></div>
+    <h3>Cómo se hace en el disco</h3>
+    <ol class="steps" id="probSteps"></ol>
+    <div class="read" id="readout"></div>
+    <div class="btns">
+      <button id="bm">◀ Girar ½°</button><button id="bp">Girar ½° ▶</button><button id="bset">Volver al problema</button>
+    </div>
+    <div class="row" style="margin-top:12px;align-items:end"><label>Poner la flecha 60 en<input id="a60" type="number" step="any" placeholder="ej. 95"></label><div class="btns" style="margin:0"><button id="a60b">Alinear</button></div></div>
+    <p class="note">El disco no tiene coma decimal: 42,5 se lee igual que 425 o 4,25. La magnitud la pones tú con una estimación.</p>
+  </div>
+</div></section>
+
+<section class="band" id="windSide" hidden><div class="wrap stage">
+  <div>
+    <div class="seg" style="justify-content:center"><button id="vI" aria-pressed="true">Instrumento</button><button id="vT" aria-pressed="false">Triángulo de vectores</button></div>
+    <div class="dial"><svg id="wind" viewBox="-200 -200 400 400" aria-label="Cara de viento del computador"></svg></div>
+    <div class="stepbox" id="wSteps"><div class="stephead"><span id="wNum"></span><span id="wLive"></span></div><p id="wTxt"></p>
+      <div class="btns"><button id="wPrev">◀ Anterior</button><button id="wNext">Siguiente ▶</button><button id="wPlay">Animar todos los pasos</button></div></div>
+    <p class="hint" id="wHint">Arrastra el anillo para girarlo y dentro de la ventana para deslizar la rejilla.</p>
+    <p class="hint" id="tHint" hidden><span style="color:var(--ink)">━</span> rumbo y TAS &nbsp; <span style="color:var(--blue)">━</span> viento &nbsp; <span style="color:var(--red)">━</span> curso y GS</p>
+  </div>
+  <div class="card">
+    <h2>Triángulo de viento</h2>
+    <div class="seg"><button id="wmH" aria-pressed="true">Calcular rumbo y GS</button><button id="wmW" aria-pressed="false">Calcular el viento</button></div>
+    <label id="methL" hidden style="margin-bottom:12px">Método<select id="wMeth"><option value="down">Viento abajo: ojal en la TAS, punto hacia abajo</option></select></label>
+    <div class="row" id="windIns"></div>
+    <div class="err" id="windErr" hidden></div>
+    <div class="res" id="windRes"></div>
+    <ul class="list" id="windList"></ul>
+    <p class="note">Convención: el viento se da desde donde sopla (como en un METAR). Variación este se resta, oeste se suma (“este es menos, oeste es más”).</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="font-size:32px;margin-bottom:16px">Más cálculos del computador</h2>
+  <div class="grid4">
+    <div class="card">
+      <h3>Altitud de densidad y TAS</h3>
+      <div class="row">
+        <label>Altitud indicada <span class="u">ft</span><input id="aIA" type="number" value="4500"></label>
+        <label>QNH <span class="u" id="aQu">hPa</span><input id="aQ" type="number" step="0.01" value="1008"></label>
+        <label>Unidad QNH<select id="aQunit"><option value="hpa">hPa</option><option value="inhg">inHg</option></select></label>
+        <label>OAT <span class="u">°C</span><input id="aT" type="number" value="22"></label>
+        <label>CAS <span class="u">kt</span><input id="aC" type="number" value="105"></label>
+      </div>
+      <div class="res" id="altRes"></div>
+      <p class="note" id="altNote"></p>
+      <div class="btns"><button id="altShow">Ver en el instrumento</button></div>
+    </div>
+    <div class="card">
+      <h3>Viento en la pista</h3>
+      <div class="row">
+        <label>Pista<input id="rN" type="number" value="17" min="1" max="36"></label>
+        <label>Viento desde <span class="u">°</span><input id="rD" type="number" value="210"></label>
+        <label>Velocidad <span class="u">kt</span><input id="rS" type="number" value="14"></label>
+        <label>Ráfaga <span class="u">kt</span><input id="rG" type="number" value="20"></label>
+        <label>Máx. demostrado <span class="u">kt</span><input id="rM" type="number" value="15"></label>
+      </div>
+      <div class="res" id="rwyRes"></div>
+      <div class="bar"><i id="rwyBar"></i></div>
+      <p class="note" id="rwyNote"></p>
+    </div>
+    <div class="card">
+      <h3>Descenso</h3>
+      <div class="row">
+        <label>Altitud actual <span class="u">ft</span><input id="dA" type="number" value="7500"></label>
+        <label>Altitud objetivo <span class="u">ft</span><input id="dB" type="number" value="2500"></label>
+        <label>GS <span class="u">kt</span><input id="dG" type="number" value="130"></label>
+        <label>Régimen <span class="u">ft/min</span><input id="dR" type="number" value="500"></label>
+      </div>
+      <div class="res" id="desRes"></div>
+      <p class="note" id="desNote"></p>
+    </div>
+    <div class="card">
+      <h3>Conversiones</h3>
+      <div class="row">
+        <label>Valor<input id="cV" type="number" value="25"></label>
+        <label>Magnitud<select id="cK"></select></label>
+        <label>Desde<select id="cU"></select></label>
+      </div>
+      <ul class="list" id="convList"></ul>
+    </div>
+  </div>
+  <details class="card" style="margin-top:20px">
+    <summary>Supuestos de esta simulación</summary>
+    <ul class="foot">
+      <li>Unidades aeronáuticas: nudos, millas náuticas, pies, galones US; QNH en hPa (se puede cambiar a inHg).</li>
+      <li>Los resultados numéricos son exactos; el disco reproduce la escala logarítmica real, con la flecha de 60 y las marcas NAUT, STAT y KM.</li>
+      <li>TAS = CAS / √σ con atmósfera estándar ISA, sin corrección por compresibilidad (igual que el E6B, válido bajo unos 200 kt).</li>
+      <li>Densidades de combustible: AvGas 0,72 kg/L (6,0 lb/gal), Jet A 0,80 kg/L (6,7 lb/gal). Valores de ejemplo cargados al abrir.</li>
+    </ul>
+  </details>
+</div></section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const D=Math.PI/180;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nf=(x,d=0)=>Number.isFinite(x)?x.toLocaleString('es',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const n3=x=>{if(!Number.isFinite(x))return '—';const d=x>=100?0:x>=10?1:2;return nf(x,d)};
+const norm=a=>((a%360)+360)%360;
+const deg=a=>String(Math.round(norm(a))%360||360).padStart(3,'0')+'°';
+const hm=m=>{if(!Number.isFinite(m))return '—';let h=Math.floor(m/60),mm=Math.round(m-h*60);if(mm===60){h++;mm=0}return h+':'+String(mm).padStart(2,'0')};
+const P=(r,a)=>[r*Math.sin(a*D),-r*Math.cos(a*D)];
+const ang=v=>360*(((Math.log10(v))%1+1)%1);
+const mant=a=>10**(1+((a/360)%1+1)%1);
+
+/* ---------- Cara de cálculo ---------- */
+const svg=$('calc');
+let rot=0,cur=0,anim=null;
+function scale(R,dir,lr,skip,dense){
+  let s='';
+  for(let i=100;i<1000;i++){
+    const v=i/10,isInt=i%10===0,half=i%5===0;
+    let len=0;
+    if(v<20){if(half)len=isInt?9:5}else if(isInt)len=6;
+    if(!len)continue;
+    const lab=isInt&&(v<30||(dense&&v<50?v%2===0:v%5===0));
+    if(lab)len=12;
+    const a=ang(v),[x1,y1]=P(R,a),[x2,y2]=P(R+dir*len,a);
+    s+=`<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" stroke="#f2f2f2" stroke-width="${lab?1.4:.9}"/>`;
+    if(lab&&!(skip&&skip(v))){const [x,y]=P(lr,a);s+=`<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" transform="rotate(${a.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)})" font-size="${v===10?15:13}" font-weight="${v===10?700:600}">${v}</text>`}
+  }
+  return s;
+}
+function buildCalc(){
+  let outer=`<defs><radialGradient id="metal" r=".7"><stop offset=".86" stop-color="#e8eaec"/><stop offset="1" stop-color="#9aa0a6"/></radialGradient></defs>
+  <circle r="258" fill="url(#metal)" stroke="#7d848b"/><circle r="249" fill="#0d0f11"/>`;
+  outer+=`<g fill="#f2f2f2" text-anchor="middle" dominant-baseline="middle" font-family="Barlow Condensed">${scale(196,1,222,null,true)}`;
+  [['NAUT',66],['STAT',76],['KM',12.2]].forEach(([t,v])=>{const a=ang(v),[x1,y1]=P(238,a),[x2,y2]=P(247,a-1.6),[x3,y3]=P(247,a+1.6),[tx,ty]=P(240,a+(t==='KM'?3.4:4.6));
+    outer+=`<polygon points="${x1},${y1} ${x2},${y2} ${x3},${y3}" fill="#ff4a3a"/><text x="${tx}" y="${ty}" transform="rotate(${a+(t==='KM'?3.4:4.6)} ${tx} ${ty})" font-size="9" fill="#ff4a3a" font-weight="700">${t}</text>`});
+  outer+='</g>';
+  let inner=`<g id="disk"><circle r="195" fill="#1b1f23" stroke="#3a4046"/>
+  <g fill="#f2f2f2" text-anchor="middle" dominant-baseline="middle" font-family="Barlow Condensed">${scale(194,-1,173,v=>v===60)}`;
+  const a60=ang(60),[ax,ay]=P(194,a60),[bx,by]=P(166,a60-3.2),[cx,cy]=P(166,a60+3.2),[lx,ly]=P(155,a60);
+  inner+=`<polygon points="${ax},${ay} ${bx},${by} ${cx},${cy}" fill="#ff4a3a"/><text x="${lx}" y="${ly}" transform="rotate(${a60} ${lx} ${ly})" font-size="13" font-weight="700" fill="#ff4a3a">60</text>`;
+  for(let m=60;m<600;m+=m<120?1:5){const a=ang(m),L=m%30===0?7:m%10===0?5:m%5===0?3.5:2;inner+=tk(160,160-L,a,'#9fb0bf',m%30===0?1.2:.7)}
+  for(let m=90;m<=570;m+=30){const a=ang(m),[x,y]=P(144,a);inner+=`<text x="${x}" y="${y}" transform="rotate(${a} ${x} ${y})" font-size="10" fill="#9fb0bf">${hm(m)}</text>`}
+  inner+=`<text y="-134" font-size="8" fill="#9fb0bf" letter-spacing=".05em">MINUTOS · HORAS</text></g>${paScale()}</g>`;
+  const curs=`<g id="p60" pointer-events="none"><line x1="0" y1="-195" x2="0" y2="-214" stroke="#ff3b2f" stroke-width="3"/><rect x="-25" y="-249" width="50" height="19" rx="9.5" fill="#ff3b2f" stroke="#0d0f11"/><text id="p60t" y="-239" text-anchor="middle" dominant-baseline="middle" font-family="Barlow Condensed" font-size="14" font-weight="700" fill="#fff"></text></g><g id="cursor" pointer-events="none"><line x1="0" y1="-132" x2="0" y2="-256" stroke="#ff3b2f" stroke-width="1.6"/><circle cy="-256" r="5" fill="#ff3b2f"/></g>`;
+  const center=`<g text-anchor="middle" font-family="Barlow Condensed" pointer-events="none">
+   <text y="-62" font-size="13" fill="#9fb0bf">exterior</text><text id="cOut" y="-30" font-size="40" font-weight="700" fill="#fff"></text>
+   <circle r="5" fill="#9aa0a6" stroke="#555"/><text y="32" font-size="13" fill="#9fb0bf">interior</text><text id="cIn" y="62" font-size="30" font-weight="600" fill="#ffb4ad"></text></g>`;
+  svg.innerHTML=outer+inner+plate()+`<g id="hlw"></g>`+curs+center;
+}
+const B1=300,B2=125;
+const delta=pa=>(1-6.87559e-6*pa)**5.25588,sigDA=da=>(1-6.87559e-6*da)**4.25588;
+const aT=t=>B1+180*Math.log10((t+273.15)/288.15),aP=pa=>B1+180*Math.log10(delta(pa)),aD=da=>B2-180*Math.log10(sigDA(da));
+function tk(r1,r2,a,c,w){const [x1,y1]=P(r1,a),[x2,y2]=P(r2,a);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"/>`}
+function tx(r,a,t,fs,c,fw=600){const [x,y]=P(r,a);return `<text x="${x}" y="${y}" transform="rotate(${a} ${x} ${y})" font-size="${fs}" fill="${c}" font-weight="${fw}">${t}</text>`}
+function paScale(){let s='';for(let pa=-2000;pa<=24000;pa+=1000){const big=pa%5000===0;s+=tk(117,big?127:122,aP(pa),'#ffd27a',big?1.3:.8);if(big)s+=tx(132,aP(pa),pa/1000,9,'#ffd27a')}
+  s+=tx(132,aP(-2000)+6,'ALT P',8,'#ffd27a',700)+tk(117,128,B2,'#ff4a3a',2)+tx(132,B2,'DA',9,'#ff4a3a',700);return s}
+function plate(){let s=`<g text-anchor="middle" dominant-baseline="middle" font-family="Barlow Condensed" pointer-events="none"><circle r="116" fill="#0f1113" stroke="#3a4046"/>`;
+  for(let t=-50;t<=50;t+=5){const big=t%10===0;s+=tk(116,big?107:111,aT(t),'#cfd8e0',big?1.3:.8);if(big&&t%20===0||t===0)s+=tx(100,aT(t),t,9,'#cfd8e0')}
+  s+=tx(90,aT(-50)-2,'TEMP °C',8,'#cfd8e0',700);
+  for(let da=-2000;da<=24000;da+=1000){const big=da%5000===0;s+=tk(116,big?107:111,aD(da),'#ffb4ad',big?1.3:.8);if(big)s+=tx(100,aD(da),da/1000,9,'#ffb4ad')}
+  s+=tx(90,aD(10000),'ALT. DENSIDAD ×1000',8,'#ffb4ad',700);
+  return s+'</g>'}
+function drawZoom(h){
+  $('zoom').hidden=!h;if(!h)return;const K=22,W0=200;let s='';
+  const strip=(y,c0,items,lab)=>{s+=`<text x="10" y="${y-40}" font-size="12" fill="#9fb0bf" font-weight="600">${lab}</text>`;items.forEach(([a,len,c,t,up])=>{const x=W0+(a-c0)*K;if(x<4||x>396)return;
+    s+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+(up?-len:len)}" stroke="${c}" stroke-width="${len>9?1.4:.8}"/>`;if(t!==undefined)s+=`<text x="${x}" y="${y+(up?-len-5:len+12)}" font-size="12" fill="${c}" text-anchor="middle" font-weight="600">${t}</text>`})};
+  const r=probSol.rot,c1=aT(h.T),A=[],B=[];
+  for(let pa=-2000;pa<=24000;pa+=500){const big=pa%1000===0;A.push([aP(pa)+r,big?12:6,'#ffd27a',big?(pa/1000):undefined,1])}
+  for(let t=-50;t<=50;t++){const big=t%5===0;A.push([aT(t),big?12:5,'#cfd8e0',t%10===0?t:undefined,0])}
+  strip(70,c1,A,'Altitud presión (×1000 ft) sobre temperatura (°C)');
+  const c2=aD(h.DA);
+  for(let da=-2000;da<=24000;da+=500){const big=da%1000===0;B.push([aD(da),big?12:6,'#ffb4ad',big?(da/1000):undefined,1])}
+  strip(150,c2,B,'Índice DA sobre altitud de densidad (×1000 ft)');
+  s+=`<line x1="${W0}" y1="52" x2="${W0}" y2="88" stroke="#ff3b2f" stroke-width="2.5"/>`;
+  const xi=W0+(B2+r-c2)*K;s+=`<polygon points="${xi},150 ${xi-6},162 ${xi+6},162" fill="#ff3b2f"/><text x="${xi}" y="178" fill="#ff3b2f" font-size="12" text-anchor="middle" font-weight="700">DA</text>`;
+  $('zsvg').innerHTML=s}
+function drawHL(h){drawZoom(h);let s='';if(h){s+=tk(105,117,aT(h.T),'#ff3b2f',3)+tk(105,117,aD(h.DA),'#ff3b2f',3)}$('hlw').innerHTML=s}
+function drawCalc(){
+  $('disk').setAttribute('transform',`rotate(${rot.toFixed(3)})`);
+  $('cursor').setAttribute('transform',`rotate(${cur.toFixed(3)})`);
+  const a6=ang(60)+rot,an=norm(a6);$('p60').setAttribute('transform',`rotate(${a6.toFixed(3)})`);$('p60t').textContent=n3(mant(a6));$('p60t').setAttribute('transform',an>90&&an<270?'rotate(180 0 -239)':'');
+  const o=mant(cur),i=mant(cur-rot);
+  $('cOut').textContent=n3(o);$('cIn').textContent=n3(i);
+  $('readout').innerHTML=`<span>Cursor, escala exterior <b>${n3(o)}</b></span><span>Escala interior <b>${n3(i)}</b></span><span>Flecha 60 apunta a <b>${n3(mant(ang(60)+rot))}</b></span>`;
+}
+function animateTo(r2,c2){
+  cancelAnimationFrame(anim);
+  let dr=norm(r2-rot);if(dr>180)dr-=360;let dc=norm(c2-cur);if(dc>180)dc-=360;
+  const r0=rot,c0=cur,t0=performance.now(),T=RM?0:650;
+  const step=t=>{const k=T?Math.min(1,(t-t0)/T):1,e=1-(1-k)**3;rot=r0+dr*e;cur=c0+dc*e;drawCalc();if(k<1)anim=requestAnimationFrame(step)};
+  anim=requestAnimationFrame(step);
+}
+const rotFor=k=>360*Math.log10(k);
+const PROBS=[
+ {n:'Velocidad, distancia y tiempo',svt:1,opts:[['T','Tiempo'],['D','Distancia'],['GS','Velocidad']],calc:(v,X)=>X==='T'?v.D/v.GS*60:X==='D'?v.GS*v.T/60:v.D/v.T*60,i:[['GS','Velocidad (GS)','kt',107],['D','Distancia','NM',91],['T','Tiempo','min',51]],f:v=>PROBS.find(p=>p.n.startsWith(v.X==='T'?'Tiempo en ruta':v.X==='D'?'Distancia recorrida':'Velocidad terrestre')).f(v)},
+ {n:'Combustible: consumo, tiempo y total usado',svt:1,opts:[['F','Combustible usado'],['G','Consumo por hora'],['T','Tiempo / autonomía']],calc:(v,X)=>X==='F'?v.G*v.T/60:X==='G'?v.F/v.T*60:v.F/v.G*60,i:[['G','Consumo','gal/h',8.5],['T','Tiempo','min',75],['F','Combustible usado','gal',10.6]],f:v=>PROBS.find(p=>p.n.startsWith(v.X==='F'?'Combustible necesario':v.X==='G'?'Consumo por hora':'Autonomía')).f(v)},
+ {n:'Tiempo en ruta (GS y distancia)',i:[['GS','Velocidad terrestre','kt',107],['D','Distancia','NM',91]],f:v=>{const t=v.D/v.GS*60;return{rot:rotFor(v.GS/60),cur:ang(v.D),res:[['Tiempo',hm(t),1],['minutos',nf(t,1)]],st:[`Gira el disco hasta poner la flecha roja 60 bajo ${nf(v.GS)} (GS) en la escala exterior.`,`Busca ${nf(v.D)} (distancia) en la escala exterior.`,`Justo debajo, en la escala interior, lees ${n3(t)} minutos, o sea ${hm(t)}.`]}}},
+ {n:'Distancia recorrida (GS y tiempo)',i:[['GS','Velocidad terrestre','kt',95],['T','Tiempo','min',40]],f:v=>{const d=v.GS*v.T/60;return{rot:rotFor(v.GS/60),cur:ang(v.T)+rotFor(v.GS/60),res:[['Distancia',nf(d,1)+' NM',1]],st:[`Pon la flecha 60 bajo ${nf(v.GS)} en la escala exterior.`,`Busca ${nf(v.T)} minutos en la escala interior.`,`Encima, en la exterior, lees ${n3(d)} NM.`]}}},
+ {n:'Velocidad terrestre (distancia y tiempo)',i:[['D','Distancia','NM',42],['T','Tiempo','min',21]],f:v=>{const r=rotFor(v.D/v.T),g=v.D/v.T*60;return{rot:r,cur:ang(v.D),res:[['GS',nf(g)+' kt',1]],st:[`Pon ${nf(v.T)} minutos (interior) bajo ${nf(v.D)} NM (exterior). El cursor rojo marca ese par: en el centro lees exterior ${n3(v.D)} e interior ${n3(v.T)}.`,`Mira la flecha roja 60 (la etiqueta roja del anillo exterior).`,`Sobre ella lees la GS: ${n3(g)} kt.`]}}},
+ {n:'Combustible necesario (consumo y tiempo)',i:[['G','Consumo','L/h o gal/h',18],['T','Tiempo','min',51]],f:v=>{const f=v.G*v.T/60,r=rotFor(v.G/60);return{rot:r,cur:ang(v.T)+r,res:[['Combustible',nf(f,1),1],['+ reserva 45 min',nf(f+v.G*.75,1)]],st:[`Pon la flecha 60 bajo ${nf(v.G,1)} (consumo por hora) en la exterior.`,`Busca ${nf(v.T)} minutos (${hm(v.T)}) en la interior.`,`Encima lees ${n3(f)}, en la misma unidad del consumo (litros o galones).`]}}},
+ {n:'Consumo por hora (combustible y tiempo)',i:[['F','Combustible usado','gal',12],['T','Tiempo','min',80]],f:v=>{const g=v.F/v.T*60,r=rotFor(v.F/v.T);return{rot:r,cur:ang(v.F),res:[['Consumo',nf(g,1)+' gal/h',1]],st:[`Pon ${nf(v.T)} minutos (interior) bajo ${nf(v.F,1)} galones (exterior). El cursor rojo marca ese par: en el centro lees exterior ${n3(v.F)} e interior ${n3(v.T)}.`,`Mira la flecha 60 (la etiqueta roja del anillo exterior).`,`Sobre ella lees ${n3(g)} gal/h.`]}}},
+ {n:'Autonomía (combustible y consumo)',i:[['F','Combustible a bordo','gal',38],['G','Consumo','gal/h',8.5]],f:v=>{const t=v.F/v.G*60;return{rot:rotFor(v.G/60),cur:ang(v.F),res:[['Autonomía',hm(t),1],['minutos',nf(t,0)]],st:[`Pon la flecha 60 bajo ${nf(v.G,1)} gal/h en la exterior.`,`Busca ${nf(v.F)} galones en la exterior.`,`Debajo lees ${n3(t)} minutos, o sea ${hm(t)}.`]}}},
+ {n:'TAS y altitud de densidad',i:[['P','Altitud presión','ft',4500],['T','Temperatura (OAT)','°C',10],['C','CAS','kt',99]],z:1,f:v=>{const sig=delta(v.P)/((v.T+273.15)/288.15),tas=v.C/Math.sqrt(sig),da=(1-sig**0.234969)/6.87559e-6,r=rotFor(tas/v.C);return{rot:r,cur:ang(v.C)+r,hl:{T:v.T,DA:da},res:[['TAS',nf(tas)+' kt',1],['Altitud densidad',nf(da)+' ft',1]],st:[`En la ventana central gira el disco hasta poner la altitud presión ${nf(v.P)} ft (escala amarilla) frente a ${nf(v.T)} °C (escala gris; marca roja).`,`Busca la CAS ${nf(v.C)} en la escala interior: encima, en la exterior, lees la TAS ${n3(tas)} kt.`,`El índice rojo DA del disco apunta a la altitud de densidad: unos ${nf(Math.round(da/100)*100)} ft (marca roja).`]}}},
+ {n:'Convertir millas náuticas a terrestres y km',i:[['N','Distancia','NM',50]],f:v=>{const r=rotFor(66/v.N),sm=v.N*76/66,km=v.N*1.852;return{rot:r,cur:ang(76),res:[['Terrestres',nf(sm,1)+' SM',1],['Kilómetros',nf(km,1)+' km']],st:[`Pon ${nf(v.N)} (interior) bajo la flecha NAUT de la exterior.`,`Bajo la flecha STAT lees ${n3(sm)} millas terrestres.`,`Bajo la flecha KM lees ${n3(v.N*122/66)} km (el disco da ${n3(v.N*122/66)}; exacto ${nf(km,1)}).`]}}}
+];
+let probSol=null;
+$('prob').innerHTML=PROBS.map((p,i)=>`<option value="${i}">${p.n}</option>`).join('');
+function buildProb(){
+  const p=PROBS[$('prob').value];
+  const X=p.svt?(p.x||p.opts[0][0]):null;
+  $('probIns').innerHTML=(X?`<label>Calcular<select id="pi_X">${p.opts.map(([k,l])=>`<option value="${k}"${k===X?' selected':''}>${l}</option>`).join('')}</select></label>`:'')+p.i.map(([k,l,u,v])=>`<label>${l} <span class="u">${u}</span><input id="pi_${k}" type="number" step="any" value="${v}"${k===X?' disabled':''}></label>`).join('');
+  p.i.forEach(([k])=>$('pi_'+k).addEventListener('input',solveProb));
+  if(X)$('pi_X').addEventListener('change',()=>{p.i.forEach(e=>{const n=parseFloat($('pi_'+e[0]).value);if(Number.isFinite(n))e[3]=n});p.x=$('pi_X').value;buildProb()});
+  solveProb();
+}
+function solveProb(){
+  const p=PROBS[$('prob').value],v={};
+  const X=p.svt?$('pi_X').value:null;v.X=X;
+  let ok=true;p.i.forEach(([k])=>{if(k===X)return;v[k]=parseFloat($('pi_'+k).value);if(!Number.isFinite(v[k])||(!(v[k]>0)&&!(p.z&&k!=='C')))ok=false});
+  if(!ok){$('probRes').innerHTML='<p class="err">Ingresa valores mayores que cero.</p>';$('probSteps').innerHTML='';return}
+  probSol=p.f(v);drawHL(probSol.hl);
+  if(X)$('pi_'+X).value=+p.calc(v,X).toFixed(1);
+  $('probRes').innerHTML=probSol.res.map(([l,x,k])=>`<div class="${k?'key':''}"><span>${l}</span><b>${x}</b></div>`).join('');
+  $('probSteps').innerHTML=probSol.st.map(s=>`<li>${s}</li>`).join('');
+  animateTo(probSol.rot,probSol.cur);
+}
+$('prob').addEventListener('change',buildProb);
+$('bm').onclick=()=>{cancelAnimationFrame(anim);rot-=.5;drawCalc()};
+$('bp').onclick=()=>{cancelAnimationFrame(anim);rot+=.5;drawCalc()};
+const al60=()=>{const x=parseFloat($('a60').value);if(x>0)animateTo(ang(x)-ang(60),cur)};
+$('a60b').onclick=al60;$('a60').addEventListener('keydown',e=>{if(e.key==='Enter')al60()});
+$('bset').onclick=()=>probSol&&animateTo(probSol.rot,probSol.cur);
+function loc(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());return [Math.hypot(q.x,q.y),Math.atan2(q.x,-q.y)/D]}
+let drag=null;
+svg.addEventListener('pointerdown',e=>{const [r,a]=loc(e);cancelAnimationFrame(anim);if(r>196){drag={m:'c'};cur=a}else drag={m:'d',a0:a,r0:rot};svg.setPointerCapture(e.pointerId);drawCalc()});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const [,a]=loc(e);if(drag.m==='c')cur=a;else{let d=a-drag.a0;rot=drag.r0+d}drawCalc()});
+const end=()=>drag=null;svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+buildCalc();drawCalc();$('prob').value=PROBS.findIndex(p=>p.z);buildProb();
+
+/* ---------- Cara de viento ---------- */
+const W=$('wind');let wmode='h';
+const WIN={h:[['TC','Curso','°',180],['TAS','TAS','kt',150],['WD','Viento desde','°',270],['WS','Velocidad viento','kt',30],['VAR','Variación (+E / −W)','°',2],['DEV','Desvío','°',-1]],
+           w:[['TC','Curso verdadero','°',75],['GS','GS','kt',95],['TH','Rumbo verdadero','°',88],['TAS','TAS','kt',110],['VAR','Variación (+E / −W)','°',2],['DEV','Desvío','°',-1]]};
+function buildWind(){
+  $('windIns').innerHTML=WIN[wmode].map(([k,l,u,v])=>`<label>${l} <span class="u">${u}</span><input id="wi_${k}" type="number" step="any" value="${v}"></label>`).join('');
+  WIN[wmode].forEach(([k])=>$('wi_'+k).addEventListener('input',solveWind));
+  $('methL').hidden=true;$('wmH').setAttribute('aria-pressed',wmode==='h');$('wmW').setAttribute('aria-pressed',wmode==='w');
+  solveWind();
+}
+$('wmH').onclick=()=>{wmode='h';buildWind()};$('wmW').onclick=()=>{wmode='w';buildWind()};
+const vec=(dir,len)=>[len*Math.sin(dir*D),len*Math.cos(dir*D)];
+function rose(){
+  let s=`<circle r="196" fill="#0d0f11"/><circle r="168" fill="var(--panel)" stroke="var(--line)"/>`;
+  const L={0:'N',90:'E',180:'S',270:'W'};
+  for(let a=0;a<360;a+=5){const big=a%30===0,[x1,y1]=P(196,a),[x2,y2]=P(196-(big?11:a%10?4:7),a);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#f2f2f2" stroke-width="${big?1.4:.8}"/>`;
+    if(big){const [x,y]=P(176,a);s+=`<text x="${x}" y="${y}" transform="rotate(${a} ${x} ${y})" fill="${L[a]?'#ff4a3a':'#f2f2f2'}" font-size="${L[a]?15:12}" font-weight="700">${L[a]||a/10}</text>`}}
+  return `<g text-anchor="middle" dominant-baseline="middle" font-family="Barlow Condensed">${s}</g>`;
+}
+function arrow(p,q,c,lab,C){
+  const [x1,y1]=p.map(Number),[x2,y2]=q.map(Number),dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l;
+  const hx=x2-ux*12,hy=y2-uy*12;
+  let s=`<line x1="${x1}" y1="${y1}" x2="${hx}" y2="${hy}" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/><polygon points="${x2},${y2} ${hx-uy*6},${hy+ux*6} ${hx+uy*6},${hy-ux*6}" fill="${c}"/>`;
+  if(lab&&l>30){let a=Math.atan2(dy,dx)/D;let px=-uy,py=ux,mx0=(x1+x2)/2,my0=(y1+y2)/2;if((mx0-C[0])*px+(my0-C[1])*py<0){px=-px;py=-py}let mx=mx0+px*15,my=my0+py*15;if(a>90||a<-90)a+=180;
+    s+=`<text x="${mx}" y="${my}" transform="rotate(${a} ${mx} ${my})" fill="${c}" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="middle" style="paint-order:stroke;stroke:var(--panel);stroke-width:4px">${lab}</text>`}
+  return s;
+}
+function drawWind(air,wv,TH,TAS,WD,WS,TC,GS){
+  const A=air,B=[air[0]+wv[0],air[1]+wv[1]];
+  const xs=[0,A[0],B[0]],ys=[0,A[1],B[1]];
+  const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
+  const ext=Math.max(...xs.map(x=>Math.abs(x-cx)),...ys.map(y=>Math.abs(y-cy)),1);
+  const k=118/ext,T=([x,y])=>[((x-cx)*k).toFixed(1),(-(y-cy)*k).toFixed(1)];
+  const O=T([0,0]),a=T(A),b=T(B);
+  const C=[(+O[0]+ +a[0]+ +b[0])/3,(+O[1]+ +a[1]+ +b[1])/3];
+  W.innerHTML=rose()+`<g>${arrow(O,a,'var(--ink)',`TH ${deg(TH)} · TAS ${nf(TAS)}`,C)}${arrow(a,b,'var(--blue)',`viento ${nf(WS)} kt`,C)}${arrow(O,b,'var(--red)',`TC ${deg(TC)} · GS ${nf(GS)}`,C)}<circle cx="${O[0]}" cy="${O[1]}" r="4" fill="var(--ink)"/></g>`;
+}
+function solveWind(){
+  const v={};WIN[wmode].forEach(([k])=>v[k]=parseFloat($('wi_'+k).value)||0);
+  const err=$('windErr');err.hidden=true;
+  let TC=norm(v.TC),TAS=v.TAS,TH,GS,WD,WS,WCA;
+  if(wmode==='h'){
+    WD=norm(v.WD);WS=v.WS;const b=(WD-TC)*D,x=WS*Math.sin(b)/TAS;
+    if(!(TAS>0)||Math.abs(x)>1){err.hidden=false;err.textContent='Sin solución: el viento cruzado es mayor que la TAS.';$('windRes').innerHTML='';$('windList').innerHTML='';wsol=null;W.innerHTML=rose();$('wSteps').hidden=true;return}
+    WCA=Math.asin(x)/D;GS=TAS*Math.cos(WCA*D)-WS*Math.cos(b);TH=norm(TC+WCA);
+  }else{
+    TH=norm(v.TH);GS=v.GS;
+    const e=GS*Math.sin(TC*D)-TAS*Math.sin(TH*D),n=GS*Math.cos(TC*D)-TAS*Math.cos(TH*D);
+    WS=Math.hypot(e,n);WD=norm(Math.atan2(e,n)/D+180);WCA=((TH-TC+540)%360)-180;
+  }
+  const MH=norm(TH-v.VAR),CH=norm(MH+v.DEV),hw=WS*Math.cos((WD-TC)*D),xw=WS*Math.sin((WD-TC)*D);
+  $('windRes').innerHTML=(wmode==='h'?
+    [['Rumbo verdadero',deg(TH),1],['GS',nf(GS)+' kt',1],['Corrección deriva',(WCA>=0?'+':'−')+nf(Math.abs(WCA),0)+'°']]:
+    [['Viento desde',deg(WD),1],['Velocidad',nf(WS)+' kt',1],['Corrección deriva',(WCA>=0?'+':'−')+nf(Math.abs(WCA),0)+'°']])
+    .map(([l,x,k])=>`<div class="${k?'key':''}"><span>${l}</span><b>${x}</b></div>`).join('');
+  $('windList').innerHTML=[
+    ['Rumbo magnético (MH)',deg(MH)],['Rumbo de brújula (CH)',deg(CH)],
+    [hw>=0?'Componente de frente':'Componente de cola',nf(Math.abs(hw))+' kt'],
+    ['Componente cruzada',nf(Math.abs(xw))+' kt '+(xw>=0?'desde la derecha':'desde la izquierda')],
+    ['Deriva (corrige hacia)',WCA>=0?'la derecha':'la izquierda']
+  ].map(([l,x])=>`<li><span>${l}</span><b>${x}</b></li>`).join('');
+  wsol={TH,TAS,WD,WS,TC,GS,WCA};$('wSteps').hidden=wv==='t';
+  wk=Math.min(2.6,118/Math.max(WS+6,30));
+  const side=WCA>=0?'derecha':'izquierda',sg=WCA>=0?'+':'−',aw=nf(Math.abs(WCA),0)+'°',g0=Math.round(TAS/10)*10;
+  const dz=WD+180,dr_=(h)=>Math.atan2(WS*Math.sin((dz-h)*D),TAS+WS*Math.cos((dz-h)*D))/D,d0=dr_(TC),dd1=dr_(TC-d0),opp=WCA>=0?'izquierda':'derecha';
+  WST=wmode==='h'&&$('wMeth').value==='down'?[
+   {ring:WD,gs:g0,dot:0,t:`Gira el anillo hasta poner la dirección del viento <b>${deg(WD)}</b> bajo el índice rojo.`},
+   {ring:WD,gs:TAS,dot:0,gsl:1,t:`Desliza la rejilla hasta que el ojal quede sobre la TAS <b>${nf(TAS)} kt</b>.`},
+   {ring:WD,gs:TAS,dot:1,daz:dz,seg:1,arc:TAS-WS,t:`Desde el ojal, baja <b>${nf(WS)} kt</b> por la línea central (de ${nf(TAS)} a ${nf(TAS-WS)}) y marca el punto de viento.`},
+   {ring:TC,gs:TAS,dot:1,daz:dz,drift:d0,t:`Gira el anillo hasta poner el curso verdadero <b>${deg(TC)}</b> bajo el índice. El punto se mueve con el anillo y cae en la línea de unos <b>${nf(Math.abs(d0),0)}° a la ${d0<0?'izquierda':'derecha'}</b>: esa es la deriva aproximada.`},
+   ...(Math.abs(norm(TC-d0-TH+180)-180)>=1?[{ring:TC-d0,gs:TAS,dot:1,daz:dz,drift:dd1,t:`Corrige hacia el viento esos ${nf(Math.abs(d0),0)}°: pon <b>${deg(TC-d0)}</b> bajo el índice. Al girar, el punto también se mueve y ahora marca <b>${nf(Math.abs(dd1),0)}°</b>, no ${nf(Math.abs(d0),0)}°: tu trayectoria daría ${deg(TC-d0+dd1)}, no ${deg(TC)}. Todavía no coincide, así que hay que seguir girando.`}]:[]),
+   {ring:TH,gs:TAS,dot:1,daz:dz,arc:GS,drift:-WCA,dlab:`GS ${nf(GS)}`,t:`Sigue girando hasta que la corrección y la deriva sean iguales: con <b>${deg(TH)}</b> bajo el índice (${aw} a la ${side} del curso), el punto queda justo en la línea de ${aw} a la ${opp}. Rumbo verdadero <b>${deg(TH)}</b>; el arco bajo el punto da la GS: <b>${nf(GS)} kt</b>.`}
+  ]:wmode==='h'?[
+   {ring:WD,gs:g0,dot:0,t:`Gira el anillo hasta poner la dirección del viento <b>${deg(WD)}</b> bajo el índice rojo.`},
+   {ring:WD,gs:g0,dot:1,seg:1,t:`Desde el ojal, sube <b>${nf(WS)} kt</b> por la línea central (de ${nf(g0)} a ${nf(g0+WS)}) y marca el punto de viento con lápiz.`},
+   {ring:TC,gs:g0,dot:1,t:`Gira el anillo hasta poner el curso verdadero <b>${deg(TC)}</b> bajo el índice. El punto gira con el anillo.`},
+   {ring:TC,gs:GS,dot:1,arc:1,t:`Desliza la rejilla hasta que el punto quede sobre el arco de TAS <b>${nf(TAS)} kt</b> (en rojo).`},
+   {ring:TC,gs:GS,dot:1,arc:1,drift:1,gsl:1,t:`El punto queda sobre la línea de <b>${aw} a la ${side}</b>: rumbo verdadero ${deg(TC)} ${sg} ${aw} = <b>${deg(TH)}</b>. Bajo el ojal lees la GS: <b>${nf(GS)} kt</b>.`}
+  ]:[
+   {ring:TH,gs:TAS,dot:0,gsl:1,t:`Pon el rumbo verdadero <b>${deg(TH)}</b> bajo el índice y desliza la rejilla hasta que el ojal quede sobre la TAS <b>${nf(TAS)} kt</b>.`},
+   {ring:TH,gs:TAS,dot:1,daz:dz,arc:GS,drift:-WCA,dlab:`GS ${nf(GS)}`,t:`Marca el punto donde el arco de GS <b>${nf(GS)}</b> cruza la línea de deriva de <b>${aw} a la ${opp}</b> (tu trayectoria ${deg(TC)} quedó ${aw} a la ${opp} del rumbo ${deg(TH)}).`},
+   {ring:WD,gs:TAS,dot:1,daz:dz,t:`Gira el anillo hasta que el punto quede en la línea central, <b>bajo</b> el ojal. Bajo el índice lees la dirección del viento: <b>${deg(WD)}</b>.`},
+   {ring:WD,gs:TAS,dot:1,daz:dz,seg:1,arc:TAS-WS,t:`Cuenta los nudos desde el ojal hacia abajo hasta el punto (de ${nf(TAS)} a ${nf(TAS-WS)}): viento de <b>${nf(WS)} kt</b>.`}
+  ];
+  wGo(WST.length-1,true);
+}
+
+/* ---------- Instrumento de viento ---------- */
+let wv='i',wk=2.4,wsol=null,WST=[],wi=0,wst={ring:0,gs:100},wAnim=null,wPlay=null;
+const RING=(()=>{let s=`<path d="M192 0A192 192 0 1 0 -192 0A192 192 0 1 0 192 0ZM150 0A150 150 0 1 1 -150 0A150 150 0 1 1 150 0Z" fill="#0d0f11" fill-rule="evenodd"/><circle r="150" fill="none" stroke="#5a6168" stroke-width="2"/>`;
+  const L={0:'N',90:'E',180:'S',270:'W'};
+  for(let a=0;a<360;a++){const big=a%10===0,mid=a%5===0;s+=tk(191,191-(big?12:mid?8:4),a,'#f2f2f2',big?1.3:.6);
+    if(big)s+=tx(169,a,L[a]||a/10,L[a]?15:12,L[a]?'#ff4a3a':'#f2f2f2',700)}
+  return `<g text-anchor="middle" dominant-baseline="middle" font-family="Barlow Condensed">${s}</g>`})();
+function e6b(st){
+  const S=wsol,k=wk,Zy=st.gs*k;let g=`<defs><clipPath id="win"><circle r="149"/></clipPath></defs><rect x="-160" y="-200" width="320" height="400" rx="6" fill="#f2f1ea" stroke="#9aa0a6"/>`;
+  let gr='';const lo=Math.max(0,Math.floor((st.gs-160/k)/2)*2),hi=st.gs+160/k;
+  for(let sp=lo;sp<=hi;sp+=2){if(sp<=0)continue;const m=sp%10===0;gr+=`<circle cy="${Zy}" r="${sp*k}" fill="none" stroke="${m?'#3d4146':'#b9bcb2'}" stroke-width="${m?1:.6}"/>`;
+    const y=Zy-sp*k;if(m&&Math.abs(y)<142)gr+=`<text x="3" y="${y-3}" font-size="10" fill="#2b2f33" font-weight="600">${sp}</text>`}
+  for(let a=-45;a<=45;a+=1){const m=a%10===0,f=a%5===0,[x,y]=P(900,a);gr+=`<line x1="0" y1="${Zy}" x2="${x}" y2="${Zy+y}" stroke="${m?'#3d4146':f?'#8a8f87':'#c9ccc2'}" stroke-width="${m?1:f?.8:.5}"/>`;
+    if(f&&a){const R2=Zy+112,[lx,ly]=P(R2,a);if(Math.hypot(lx,Zy+ly)<140)gr+=`<text x="${lx}" y="${Zy+ly}" font-size="10" fill="#2b2f33" text-anchor="middle" font-weight="600">${Math.abs(a)}</text>`}}
+  if(S&&st.arc)gr+=`<circle cy="${Zy}" r="${(st.arc===1?S.TAS:st.arc)*k}" fill="none" stroke="#e0251a" stroke-width="2.4"/>`;
+  if(S&&st.drift){const [x,y]=P(900,st.drift===1?S.WCA:st.drift);gr+=`<line x1="0" y1="${Zy}" x2="${x}" y2="${Zy+y}" stroke="#e0251a" stroke-width="2"/>`}
+  g+=`<g clip-path="url(#win)" font-family="Barlow Condensed" style="paint-order:stroke;stroke-linejoin:round">${gr}</g>`;
+  let dot='';
+  if(S&&st.dot){const [x,y]=P(S.WS*k,st.daz??S.WD);dot=`<line x1="0" y1="0" x2="${x}" y2="${y}" stroke="#1d5fd1" stroke-width="${st.seg?3:1.4}" stroke-dasharray="${st.seg?'':'4 3'}"/><circle cx="${x}" cy="${y}" r="5" fill="#1d5fd1" stroke="#fff" stroke-width="1.5"/>`;
+    if(st.dlab)dot+=`<g transform="translate(${x} ${y}) rotate(${st.ring})"><text x="12" y="-10" font-family="Barlow Condensed" font-size="16" font-weight="700" fill="#e0251a" style="paint-order:stroke;stroke:#f2f1ea;stroke-width:4px">${st.dlab}</text></g>`}
+  let tcm='';if(S&&st.daz!==undefined&&st.dot){const [x1,y1]=P(150,S.TC),[x2,y2]=P(193,S.TC);tcm=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ffb020" stroke-width="4"/>`+tx(140,S.TC,'curso '+deg(S.TC),12,'#b36b00',700).replace('<text','<text text-anchor="middle" font-family="Barlow Condensed" style="paint-order:stroke;stroke:#f2f1ea;stroke-width:4px"')}
+  g+=`<g transform="rotate(${(-st.ring).toFixed(2)})">${RING}${dot}${tcm}</g>`;
+  g+=`<circle r="6" fill="#d9dcdf" stroke="#4a5157" stroke-width="1.5"/><circle r="2" fill="#4a5157"/>`;
+  g+=`<polygon points="0,-178 -8,-198 8,-198" fill="#ff3b2f"/>`;
+  if(S&&st.gsl)g+=`<text x="10" y="18" font-family="Barlow Condensed" font-size="16" font-weight="700" fill="#e0251a" style="paint-order:stroke;stroke:#f2f1ea;stroke-width:4px">GS ${nf(st.gs)}</text>`;
+  W.innerHTML=g;
+  $('wLive').textContent=`Índice ${deg(st.ring)} · ojal ${nf(st.gs)} kt`;
+}
+function wRender(){if(!wsol){W.innerHTML=rose();return}if(wv==='t'){const S=wsol;drawWind(vec(S.TH,S.TAS),vec(S.WD+180,S.WS),S.TH,S.TAS,S.WD,S.WS,S.TC,S.GS)}else e6b(wst)}
+function wGo(i,now){
+  wi=Math.max(0,Math.min(WST.length-1,i));const t=WST[wi];
+  $('wNum').textContent=`Paso ${wi+1} de ${WST.length}`;$('wTxt').innerHTML=t.t;
+  $('wPrev').disabled=wi===0;$('wNext').disabled=wi===WST.length-1;
+  cancelAnimationFrame(wAnim);
+  const r0=wst.ring,g0=wst.gs;let dr=norm(t.ring-r0);if(dr>180)dr-=360;const dg=t.gs-g0,T0=performance.now(),T=(now||RM)?0:800;
+  const step=x=>{const k=T?Math.min(1,(x-T0)/T):1,e=k<.5?4*k*k*k:1-(-2*k+2)**3/2;wst={...t,ring:r0+dr*e,gs:g0+dg*e};if(wv==='i')e6b(wst);if(k<1)wAnim=requestAnimationFrame(step)};
+  if(now){wst={...t};wRender()}else wAnim=requestAnimationFrame(step);
+}
+function stopPlay(){clearTimeout(wPlay);wPlay=null;$('wPlay').textContent='Animar todos los pasos'}
+$('wPrev').onclick=()=>{stopPlay();wGo(wi-1)};$('wNext').onclick=()=>{stopPlay();wGo(wi+1)};
+$('wPlay').onclick=()=>{if(wPlay){stopPlay();return}$('wPlay').textContent='Detener';let i=0;wst={...WST[0]};wGo(0,true);const nx=()=>{i++;if(i<WST.length){wGo(i);wPlay=setTimeout(nx,2600)}else stopPlay()};wPlay=setTimeout(nx,2200)};
+function setView(v){wv=v;$('vI').setAttribute('aria-pressed',v==='i');$('vT').setAttribute('aria-pressed',v==='t');$('wSteps').hidden=v==='t'||!wsol;$('wHint').hidden=v==='t';$('tHint').hidden=v!=='t';wRender()}
+$('vI').onclick=()=>setView('i');$('vT').onclick=()=>setView('t');
+function wloc(e){const pt=W.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(W.getScreenCTM().inverse());return [Math.hypot(q.x,q.y),Math.atan2(q.x,-q.y)/D,q.y]}
+let wd=null;
+W.addEventListener('pointerdown',e=>{if(wv!=='i'||!wsol)return;stopPlay();cancelAnimationFrame(wAnim);const [r,a,y]=wloc(e);wd=r>150?{m:'r',a0:a,r0:wst.ring}:{m:'s',y0:y,g0:wst.gs};W.setPointerCapture(e.pointerId)});
+W.addEventListener('pointermove',e=>{if(!wd)return;const [,a,y]=wloc(e);if(wd.m==='r')wst.ring=norm(wd.r0-(a-wd.a0));else wst.gs=Math.max(20,wd.g0+(y-wd.y0)/wk);e6b(wst)});
+const wend=()=>wd=null;W.addEventListener('pointerup',wend);W.addEventListener('pointercancel',wend);
+W.style.touchAction='none';
+$('wMeth').addEventListener('change',solveWind);
+buildWind();
+
+/* ---------- Pestañas ---------- */
+function tab(w){$('tabCalc').setAttribute('aria-selected',!w);$('tabWind').setAttribute('aria-selected',w);$('calcSide').hidden=w;$('windSide').hidden=!w;try{history.replaceState(null,'',w?'#viento':'#calculo')}catch(e){}}
+$('tabCalc').onclick=()=>tab(false);$('tabWind').onclick=()=>tab(true);
+if(location.hash==='#viento')tab(true);
+addEventListener('hashchange',()=>tab(location.hash==='#viento'));
+
+/* ---------- Altitud ---------- */
+function alt(){
+  const IA=+$('aIA').value,u=$('aQunit').value,q=+$('aQ').value,OAT=+$('aT').value,CAS=+$('aC').value;
+  const hpa=u==='hpa'?q:q*33.8639;
+  const PA=IA+145366.45*(1-(hpa/1013.25)**0.190284),ISA=15-0.0019812*PA;
+  const sig=((1-6.87559e-6*PA)**5.25588)/((OAT+273.15)/288.15),DA=(1-sig**0.234969)/6.87559e-6,TAS=CAS/Math.sqrt(sig);
+  $('altRes').innerHTML=[['Altitud presión',nf(PA)+' ft'],['Altitud densidad',nf(DA)+' ft',1],['TAS',nf(TAS)+' kt',1],['ISA',(OAT-ISA>=0?'+':'−')+nf(Math.abs(OAT-ISA),0)+' °C']].map(([l,x,k])=>`<div class="${k?'key':''}"><span>${l}</span><b>${x}</b></div>`).join('');
+  $('altNote').textContent=`Temperatura ISA a esa altitud: ${nf(ISA,1)} °C. Regla rápida: DA ≈ PA + 120 × (OAT − ISA) = ${nf(PA+120*(OAT-ISA))} ft.`;
+}
+$('aQunit').addEventListener('change',()=>{const q=+$('aQ').value,u=$('aQunit').value;$('aQ').value=u==='inhg'?(q/33.8639).toFixed(2):Math.round(q*33.8639);$('aQu').textContent=u==='inhg'?'inHg':'hPa';alt()});
+['aIA','aQ','aT','aC'].forEach(i=>$(i).addEventListener('input',alt));alt();
+$('altShow').onclick=()=>{const IA=+$('aIA').value,u=$('aQunit').value,q=+$('aQ').value,hpa=u==='hpa'?q:q*33.8639,PA=IA+145366.45*(1-(hpa/1013.25)**0.190284);
+  tab(false);$('prob').value=PROBS.findIndex(p=>p.z);buildProb();$('pi_P').value=Math.round(PA);$('pi_T').value=$('aT').value;$('pi_C').value=$('aC').value;solveProb();$('calcSide').scrollIntoView({behavior:RM?'auto':'smooth'})};
+
+/* ---------- Pista ---------- */
+function rwy(){
+  const H=(+$('rN').value)*10,WD=+$('rD').value,S=+$('rS').value,G=Math.max(+$('rG').value||0,S),M=+$('rM').value;
+  const a=(WD-H)*D,hw=S*Math.cos(a),xw=S*Math.sin(a),xg=Math.abs(G*Math.sin(a));
+  $('rwyRes').innerHTML=[[hw>=0?'De frente':'De cola',nf(Math.abs(hw))+' kt',hw<0],['Cruzado',nf(Math.abs(xw))+' kt',1],['Cruzado en ráfaga',nf(xg)+' kt']].map(([l,x,k])=>`<div class="${k?'key':''}"><span>${l}</span><b>${x}</b></div>`).join('');
+  const pct=M>0?Math.min(100,xg/M*100):0;$('rwyBar').style.width=pct+'%';$('rwyBar').className=xg>M?'over':'';
+  $('rwyNote').textContent=`Pista ${String($('rN').value).padStart(2,'0')} (rumbo ${deg(H)}); viento cruzado ${xw>=0?'desde la derecha':'desde la izquierda'}. La barra compara la ráfaga cruzada con el máximo demostrado${xg>M?': lo supera':''}.${hw<0?' Atención: viento de cola, considera la pista opuesta.':''}`;
+}
+['rN','rD','rS','rG','rM'].forEach(i=>$(i).addEventListener('input',rwy));rwy();
+
+/* ---------- Descenso ---------- */
+function des(){
+  const A=+$('dA').value,B=+$('dB').value,G=+$('dG').value,R=+$('dR').value,dh=A-B;
+  if(!(dh>0&&G>0&&R>0)){$('desRes').innerHTML='<p class="err">La altitud objetivo debe ser menor y GS y régimen mayores que cero.</p>';$('desNote').textContent='';return}
+  const t=dh/R,d=G*t/60,ang3=Math.atan(R/(G*101.269))/D;
+  $('desRes').innerHTML=[['Iniciar a',nf(d,1)+' NM',1],['Tiempo',hm(t)],['Ángulo',nf(ang3,1)+'°']].map(([l,x,k])=>`<div class="${k?'key':''}"><span>${l}</span><b>${x}</b></div>`).join('');
+  $('desNote').textContent=`Para una senda de 3° a ${nf(G)} kt necesitas unos ${nf(G*101.269*Math.tan(3*D))} ft/min (regla: GS × 5).`;
+}
+['dA','dB','dG','dR'].forEach(i=>$(i).addEventListener('input',des));des();
+
+/* ---------- Conversiones ---------- */
+const CONV={
+  'Temperatura':{u:['°C','°F'],t:true},
+  'Distancia':{u:{NM:1852,SM:1609.344,km:1000}},
+  'Velocidad':{u:{kt:1852,mph:1609.344,'km/h':1000}},
+  'Altitud':{u:{ft:.3048,m:1}},
+  'Volumen':{u:{'gal US':3.78541,L:1}},
+  'Combustible AvGas':{u:{'gal US':3.78541*.72,L:.72,kg:1,lb:.453592}},
+  'Combustible Jet A':{u:{'gal US':3.78541*.80,L:.80,kg:1,lb:.453592}},
+  'Presión':{u:{hPa:1,inHg:33.8639,mb:1}}
+};
+$('cK').innerHTML=Object.keys(CONV).map(k=>`<option>${k}</option>`).join('');
+function cUnits(){const c=CONV[$('cK').value];$('cU').innerHTML=(c.t?c.u:Object.keys(c.u)).map(u=>`<option>${u}</option>`).join('');conv()}
+function conv(){
+  const c=CONV[$('cK').value],u=$('cU').value,v=parseFloat($('cV').value);let out;
+  if(!Number.isFinite(v)){$('convList').innerHTML='';return}
+  if(c.t)out=u==='°C'?[['°F',v*9/5+32],['K',v+273.15]]:[['°C',(v-32)*5/9],['K',(v-32)*5/9+273.15]];
+  else{const base=v*c.u[u];out=Object.keys(c.u).filter(k=>k!==u).map(k=>[k,base/c.u[k]])}
+  $('convList').innerHTML=out.map(([k,x])=>`<li><span>${k}</span><b>${nf(x,Math.abs(x)<10?2:1)}</b></li>`).join('');
+}
+$('cK').addEventListener('change',cUnits);$('cU').addEventListener('change',conv);$('cV').addEventListener('input',conv);cUnits();
+
+/* ---------- Sin conexión ---------- */
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
